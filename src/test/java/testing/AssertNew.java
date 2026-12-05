@@ -1,0 +1,24 @@
+package testing;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class AssertNew {
+    @Test
+    public void main() throws InterruptedException {
+
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://www.google.com/");
+        String actualTitle = driver.getTitle();
+        String expectedTitle = "Google";
+        Assert.assertEquals(expectedTitle, actualTitle, "Title is mismatched");
+        Thread.sleep(5000);
+        driver.quit();
+    }
+}
